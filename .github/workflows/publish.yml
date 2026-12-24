@@ -1,8 +1,10 @@
 name: publish
 
 # T1 (#5280): validate catalog -> build pinned packages (zip + sha256 + digest)
-# -> upload zips to the OSS releases bucket -> commit static JSON to the
-# website repo public/plugins/**. Contract: contracts/v1/README.md (T0 #5278).
+# -> upload zips + static JSON faces to the OSS releases bucket -> commit static
+# JSON to the website repo public/plugins/**. Static faces include the beta
+# channel twins (index-beta.json / <id>/manifest-beta.json — T5 #5283 D1).
+# Contract: contracts/v1/README.md (T0 #5278).
 on:
   push:
     branches: [main]

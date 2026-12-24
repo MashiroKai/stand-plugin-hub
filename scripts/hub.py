@@ -9,7 +9,8 @@ Subcommands:
   build            export pinned sources -> validate packages -> deterministic zip
                    -> sha256 + content-tree digest -> golden self-check
                    -> dist/plugins/** + dist/zips/** + dist/build-table.json
-  upload           PUT dist zips to the OSS releases bucket (Aliyun OSS V1 sig, stdlib)
+  upload           PUT dist zips + static JSON faces (index[-beta], manifest[-beta]
+                   mirrors, both channels) to the OSS releases bucket (Aliyun OSS V1 sig, stdlib)
   publish-website  mirror dist/plugins/** into the website repo public/plugins/**
                    (path whitelist + ff-only check + fixed commit format; no force, no rebase)
 
@@ -421,7 +422,14 @@ def cmd_build(args) -> None:
                 }],
             })
         manifest_doc = {"schema": 1, "id": pid, "sequence": args.sequence, "versions": versions}
+        # Beta channel static face (T5 #5283 D1): a beta-channel engine derives
+        # index-beta.json + <id>/manifest-beta.json (PluginSourceCheck.indexUrls /
+        # manifestUrls — A7① one machine one channel). The catalog currently publishes
+        # only stable-channel releases, so the beta face serves the same official
+        # catalog bytes (task-sanctioned: existing official versions); the version
+        # `channel` field keeps the release record's value.
         write_lf(out / "plugins" / pid / "manifest.json", manifest_doc)
+        write_lf(out / "plugins" / pid / "manifest-beta.json", manifest_doc)
         shutil.copyfile(ROOT / "plugins" / pid / "listing.json", out / "plugins" / pid / "listing.json")
         (out / "zips" / f"{pid}-{latest_rel['version']}.zip").write_bytes(zip_bytes)
 
@@ -467,20 +475,24 @@ def cmd_build(args) -> None:
     }
     if engines:
         index_doc["minCompatibleEngine"] = min(engines, key=version_key)
+    # Beta twin (T5 #5283 D1): byte-identical beta-channel index — see the
+    # manifest-beta note in cmd_build.
     write_lf(out / "plugins" / "index.json", index_doc)
+    write_lf(out / "plugins" / "index-beta.json", index_doc)
     write_lf(out / "build-table.json", {
         "pinnedRefs": sorted(f"{repo}@{ref}" for repo, ref in src_cache),
         "packages": rows,
     })
-    print(f"[hub] dist ready: {out}/plugins (index + {len(plugins)} packages), zips: {out}/zips")
+    print(f"[hub] dist ready: {out}/plugins (index[-beta] + {len(plugins)} packages × manifest[-beta] + listings), zips: {out}/zips")
 
 
 # ── upload (Aliyun OSS V1 signature, stdlib only) ──
 
-def oss_put(endpoint: str, bucket: str, key: str, data: bytes, ak: str, sk: str) -> tuple[int, str | None]:
+def oss_put(endpoint: str, bucket: str, key: str, data: bytes, ak: str, sk: str,
+            content_type: str = "application/zip") -> tuple[int, str | None]:
     url = f"https://{bucket}.{endpoint}/{key}"
     date = email.utils.formatdate(usegmt=True)
-    ct = "application/zip"
+    ct = content_type
     sts = f"PUT\n\n{ct}\n{date}\n/{bucket}/{key}"
     sig = base64.b64encode(hmac.new(sk.encode("utf-8"), sts.encode("utf-8"), hashlib.sha1).digest()).decode()
     req = urllib.request.Request(url, data=data, method="PUT", headers={
@@ -511,6 +523,31 @@ def cmd_upload(args) -> None:
         key = f"{prefix}{m['id']}/{m['ver']}/{zp.name}"
         data = zp.read_bytes()
         status, etag = oss_put(endpoint, bucket, key, data, ak, sk)
+        if status != 200:
+            fail(f"OSS PUT {key} -> HTTP {status}")
+        probe = urllib.request.Request(f"https://{bucket}.{endpoint}/{key}", method="HEAD")
+        with urllib.request.urlopen(probe, timeout=60) as r:
+            clen = int(r.headers.get("Content-Length") or -1)
+        if clen != len(data):
+            fail(f"OSS HEAD {key}: content-length {clen} != local {len(data)}")
+        print(f"[hub] oss ok {key} bytes={len(data)} etag={etag}")
+
+    # Static JSON faces (T5 #5283 D1): the engine read order (PluginSourceCheck
+    # §3.2/§3.3) falls back to same-path OSS copies of the index and per-package
+    # manifests for BOTH channels — plugins/index[-beta].json and
+    # plugins/<id>/manifest[-beta].json. Publish-side double-write, same bytes as
+    # the website face. listing.json has no engine read path — site-only.
+    plugins_dir = Path(args.dist) / "plugins"
+    faces = [plugins_dir / "index.json", plugins_dir / "index-beta.json"]
+    for pdir in sorted(p for p in plugins_dir.iterdir() if p.is_dir()):
+        faces += [pdir / "manifest.json", pdir / "manifest-beta.json"]
+    missing = [str(f) for f in faces if not f.is_file()]
+    if missing:
+        fail(f"missing static faces under {plugins_dir} — run build first: {missing}")
+    for fp in faces:
+        key = f"{prefix}{fp.relative_to(plugins_dir).as_posix()}"
+        data = fp.read_bytes()
+        status, etag = oss_put(endpoint, bucket, key, data, ak, sk, content_type="application/json")
         if status != 200:
             fail(f"OSS PUT {key} -> HTTP {status}")
         probe = urllib.request.Request(f"https://{bucket}.{endpoint}/{key}", method="HEAD")

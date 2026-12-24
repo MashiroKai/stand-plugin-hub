@@ -35,11 +35,17 @@ scripts/hub.py                        # validate / build / upload / publish-webs
    确定性 zip（条目按路径字典序、mtime 1980-01-01、无目录条目）；
    计算 `sha256`（zip 原始字节）与 `digest`（内容树，逐字节对齐
    `PluginRegistry.computeDigest`）；office-viewers@0.1.0 与 T0 golden fixtures
-   硬闸自检；生成 `dist/plugins/{index.json,<id>/manifest.json,<id>/listing.json}`、
-   `dist/zips/*.zip`、`dist/build-table.json`。
+   硬闸自检；生成 `dist/plugins/{index.json, index-beta.json,
+   <id>/manifest.json, <id>/manifest-beta.json, <id>/listing.json}`、
+   `dist/zips/*.zip`、`dist/build-table.json`（beta 面为正式面的同字节孪生——
+   引擎 beta 通道按 `index-beta.json` / `<id>/manifest-beta.json` 派生端点
+   （A7① 一机一通道），目录现只产 stable 版本，beta 面先供同一官方目录，
+   T5 #5283 D1 补发）。
 3. `upload`：zip PUT 到 `nebflow-releases` 桶 `plugins/<id>/<version>/<id>-<version>.zip`
    （OSS V1 签名，stdlib 实现；凭据仅经 GitHub Secrets，不打印）；PUT 后匿名 HEAD
-   复核 Content-Length。
+   复核 Content-Length。另将静态 JSON 面（`plugins/index[-beta].json` 与
+   `plugins/<id>/manifest[-beta].json`，两通道）同字节双写到桶内同路径——
+   读端 `PluginSourceCheck` 的 OSS 回落镜像腿（§3.2/§3.3；listing 无引擎读径，仅站点）。
 4. `publish-website`：克隆官网仓 → 镜像 `dist/plugins/**` 到 `public/plugins/`
    （白名单内孤儿删除）→ `git status` 全量路径断言白名单 → `fetch` +
    `origin/main == HEAD` 快进校验 → 固定格式提交 → 推送（无 `--force`、不 rebase；
