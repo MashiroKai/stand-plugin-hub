@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mystand.space/schemas/plugin-hub/1/index.schema.json",
+  "title": "Stand Plugin Hub index (schema=1)",
+  "type": "object",
+  "required": ["schema", "sequence", "updatedAt", "plugins"],
+  "properties": {
+    "schema": { "const": 1 },
+    "sequence": { "type": "integer", "minimum": 0 },
+    "updatedAt": { "type": "string", "minLength": 1 },
+    "minCompatibleEngine": { "type": ["string", "null"] },
+    "plugins": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "publisher": {
+      "type": "object",
+      "required": ["id", "displayName", "class"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "displayName": { "type": "string", "minLength": 1 },
+        "class": { "enum": ["official", "verified", "community"] },
+        "verified": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "entry": {
+      "type": "object",
+      "required": ["id", "latest", "sequence", "kind", "categories", "tags", "summary", "publisher"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$" },
+        "latest": { "type": "string", "minLength": 1 },
+        "sequence": { "type": "integer", "minimum": 0 },
+        "manifest": { "type": ["string", "null"] },
+        "kind": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["agent", "canvas"] }
+        },
+        "categories": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "tags": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "icon": { "type": ["string", "null"] },
+        "summary": { "type": "string", "minLength": 1 },
+        "publisher": { "$ref": "#/$defs/publisher" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

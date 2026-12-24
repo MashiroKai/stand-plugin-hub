@@ -1,0 +1,57 @@
+{
+  "contract": "plugin-hub/v1",
+  "id": "minimal-viewer",
+  "version": "1.0.0",
+  "source": "synthetic",
+  "digest": "6c8b9174863e25a46d286ffe2ec262d8eebeee4d8f6df5219bb41eb287cf2ec0",
+  "sha256": "2b127fcca6501f59ac95bb067c5201adeab88111f7731e133870483f63de7d56",
+  "fileCount": 4,
+  "sizeBytes": 1154,
+  "zipSizeBytes": 1083,
+  "files": [
+    "LICENSE",
+    "README.md",
+    "plugin.json",
+    "viewers/demo.html"
+  ],
+  "manifestNormalized": {
+    "id": "minimal-viewer",
+    "version": "1.0.0",
+    "schema": "https://mystand.space/schemas/plugin/1.1.0/plugin.schema.json",
+    "kind": [
+      "canvas"
+    ],
+    "engines": {
+      "stand": ">=2026.12.0"
+    },
+    "license": "MIT",
+    "author": {
+      "name": "Stand"
+    }
+  },
+  "viewerSource": "contributes.viewers",
+  "viewers": [
+    {
+      "fullId": "minimal-viewer/demo",
+      "id": "demo",
+      "name": "demo",
+      "label": {
+        "en": "Demo Viewer",
+        "zh": "演示查看器"
+      },
+      "extensions": [
+        ".demo"
+      ],
+      "mimeTypes": [
+        "text/x-demo"
+      ],
+      "binary": false,
+      "priority": 50,
+      "entry": "viewers/demo.html",
+      "permissions": [
+        "file.read"
+      ],
+      "minEngine": "2026.12.0"
+    }
+  ]
+}

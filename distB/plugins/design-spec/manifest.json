@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "design-spec",
+  "sequence": 1,
+  "versions": [
+    {
+      "version": "1.0.2",
+      "publishedAt": "2026-12-19T19:54:33+08:00",
+      "notesUrl": null,
+      "channel": "stable",
+      "yanked": false,
+      "requires": {
+        "manifestSchema": "1.0.0",
+        "minEngine": null
+      },
+      "artifacts": [
+        {
+          "format": "zip",
+          "sizeBytes": 10326,
+          "sha256": "576280b3083aa790e0ae8084cffa2c17da2ae1be62780e52b5bfe61623f59ec3",
+          "digest": "d79ddb95798aa1c18131c5138c42baae24b050a29441d51165447dcff57607d4",
+          "url": "https://nebflow-releases.oss-cn-hangzhou.aliyuncs.com/plugins/design-spec/1.0.2/design-spec-1.0.2.zip"
+        }
+      ]
+    }
+  ]
+}

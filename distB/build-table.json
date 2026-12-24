@@ -1,0 +1,115 @@
+{
+  "pinnedRefs": [
+    "MashiroKai/stand@a9d99a33e01cd0abf09456ca03fc5ae622fc6f32"
+  ],
+  "packages": [
+    {
+      "id": "browser-use",
+      "version": "2.0.1",
+      "packageFiles": 27,
+      "packageSizeBytes": 159707,
+      "zipBytes": 79300,
+      "sha256": "7f723f91d651ca83ae8842a086e1fd295288b66f852346f243ff0dccab8c573c",
+      "digest": "bc977d8c00b746aa0ebc3042471ab836e43ca6c8a7b70663c963e694ccd7b592"
+    },
+    {
+      "id": "computer-use",
+      "version": "0.5.1",
+      "packageFiles": 10,
+      "packageSizeBytes": 73469,
+      "zipBytes": 35180,
+      "sha256": "0870ae824948cc1becaf67c39652c9c8cf2cda748a010cf93b53df25affe1881",
+      "digest": "526246519be809cc11dda179b18266671a368fb503001ae5cc24441d0320815c"
+    },
+    {
+      "id": "design-cards",
+      "version": "1.0.1",
+      "packageFiles": 43,
+      "packageSizeBytes": 2216924,
+      "zipBytes": 1990077,
+      "sha256": "7dda056f75e9d21c8b0c204f05efc9c20e825ced07282b6baddb0b80a718768f",
+      "digest": "38f9d12634eb3ddd1874ba0d11bcde3e568cb952678d8f63f4d87731d78cf4ce"
+    },
+    {
+      "id": "design-spec",
+      "version": "1.0.2",
+      "packageFiles": 5,
+      "packageSizeBytes": 18505,
+      "zipBytes": 10326,
+      "sha256": "576280b3083aa790e0ae8084cffa2c17da2ae1be62780e52b5bfe61623f59ec3",
+      "digest": "d79ddb95798aa1c18131c5138c42baae24b050a29441d51165447dcff57607d4"
+    },
+    {
+      "id": "document-production",
+      "version": "1.0.0",
+      "packageFiles": 114,
+      "packageSizeBytes": 1902295,
+      "zipBytes": 652556,
+      "sha256": "e4d3892890e0e86ee2962e8907db08acde52842a3c7ad9fdee721e8f0fcfd5e7",
+      "digest": "97a720beed8d6f40f992fbdb2eabc3ba0c4a6ae13f7224b2a7a737d113c460d5"
+    },
+    {
+      "id": "engineering-methods",
+      "version": "1.0.1",
+      "packageFiles": 6,
+      "packageSizeBytes": 18135,
+      "zipBytes": 10467,
+      "sha256": "8ed4b41d65aec4bf3167172b9740a1618e52433ea05fcce46c89f79ce42ed77c",
+      "digest": "0429647419875bb50691a33e091b8cbe7ad86664a1efb14475a58e6287780f25"
+    },
+    {
+      "id": "explorer-toolkit",
+      "version": "1.0.1",
+      "packageFiles": 6,
+      "packageSizeBytes": 19923,
+      "zipBytes": 11456,
+      "sha256": "f044119f3df5427fcb59a6727e38d3e6c40bad2faf3c470bdb3e32ee4e6dd259",
+      "digest": "dda7adf5c68a04ba01b0fca93f048866ae0a1ac58ec031482556fd953c0b197c"
+    },
+    {
+      "id": "office-viewers",
+      "version": "0.1.0",
+      "packageFiles": 11,
+      "packageSizeBytes": 1586874,
+      "zipBytes": 475940,
+      "sha256": "51443ae5914cbb37b69e0e35b00197011f41bc385a0b2b12fdf16dcdd96a5e56",
+      "digest": "3c9111fb6e9748ac122b2f93bc37f3fc3ebc0f0106a70d23a2a0aebe6cee05c0"
+    },
+    {
+      "id": "vcd-viewer",
+      "version": "0.1.0",
+      "packageFiles": 6,
+      "packageSizeBytes": 18499,
+      "zipBytes": 7593,
+      "sha256": "9cd086371644b67b3998094a62bd9b9397c4bb1c0c7c47096e3e8043e890f57f",
+      "digest": "7b4777a28e9214009a8200940542bff14fd819d531207880cc2411ec4f477755"
+    },
+    {
+      "id": "visual-report",
+      "version": "2.0.3",
+      "packageFiles": 88,
+      "packageSizeBytes": 925955,
+      "zipBytes": 373372,
+      "sha256": "f0ef5408f622045b9b76490fb65ce791c54167e411964a0c52a94899ddcbe357",
+      "digest": "4776ae8347664c5de0b3678b280b62a8c53fd2de63a7161be78cd339e2f7ebc0"
+    },
+    {
+      "id": "web-search-toolkit",
+      "version": "1.0.0",
+      "packageFiles": 6,
+      "packageSizeBytes": 11897,
+      "zipBytes": 7124,
+      "sha256": "e6416752ea3113d2a5bf6d13efaeb1f06ad2062502ed20381c99ade4af2e3a48",
+      "digest": "4917f84457cf7767568ccad05003d7f6f6d1fd4d4dcee986c196326fff4992d1"
+    },
+    {
+      "id": "website",
+      "version": "1.0.3",
+      "packageFiles": 7,
+      "packageSizeBytes": 24651,
+      "zipBytes": 14278,
+      "sha256": "2a66e536b36c4fc5aaa866cfbcf6545cb0460580e903439ec26c712bab202627",
+      "digest": "a8cba86fe878d26788e3a466cacee19342fb44189e5d745f2643b7b0a3ec23a1"
+    }
+  ]
+}

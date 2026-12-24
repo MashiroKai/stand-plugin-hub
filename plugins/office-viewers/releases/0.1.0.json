@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "office-viewers",
+  "version": "0.1.0",
+  "source": {
+    "repo": "MashiroKai/stand",
+    "subdir": "examples/office-viewers",
+    "ref": "a9d99a33e01cd0abf09456ca03fc5ae622fc6f32"
+  },
+  "channel": "stable",
+  "yanked": false,
+  "requires": {
+    "manifestSchema": "1.0.0",
+    "minEngine": "2026.12.0"
+  }
+}

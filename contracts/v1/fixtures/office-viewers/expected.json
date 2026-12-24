@@ -1,0 +1,108 @@
+{
+  "contract": "plugin-hub/v1",
+  "id": "office-viewers",
+  "version": "0.1.0",
+  "source": "examples/office-viewers",
+  "digest": "3c9111fb6e9748ac122b2f93bc37f3fc3ebc0f0106a70d23a2a0aebe6cee05c0",
+  "sha256": "51443ae5914cbb37b69e0e35b00197011f41bc385a0b2b12fdf16dcdd96a5e56",
+  "fileCount": 11,
+  "sizeBytes": 1586874,
+  "zipSizeBytes": 475940,
+  "files": [
+    "LICENSE",
+    "README.md",
+    "org.nebflow/viewers.json",
+    "plugin.json",
+    "viewers/docx.html",
+    "viewers/pptx.html",
+    "viewers/vendor/LICENSE-mammoth.txt",
+    "viewers/vendor/LICENSE-xlsx.txt",
+    "viewers/vendor/mammoth.min.js",
+    "viewers/vendor/xlsx.full.min.js",
+    "viewers/xlsx.html"
+  ],
+  "manifestNormalized": {
+    "id": "office-viewers",
+    "version": "0.1.0",
+    "schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "kind": [
+      "canvas"
+    ],
+    "engines": {
+      "stand": ">=2026.12.0"
+    },
+    "license": "MIT",
+    "author": {
+      "name": "Stand"
+    }
+  },
+  "viewerSource": "org.nebflow/viewers.json",
+  "viewers": [
+    {
+      "fullId": "office-viewers/pptx",
+      "id": "pptx",
+      "name": "pptx",
+      "label": {
+        "en": "Presentation (plugin)",
+        "zh": "演示文稿（插件）"
+      },
+      "extensions": [
+        ".pptx"
+      ],
+      "mimeTypes": [
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+      ],
+      "binary": true,
+      "priority": 100,
+      "entry": "viewers/pptx.html",
+      "permissions": [
+        "file.read"
+      ],
+      "minEngine": "2026.12.0"
+    },
+    {
+      "fullId": "office-viewers/docx",
+      "id": "docx",
+      "name": "docx",
+      "label": {
+        "en": "Word document (plugin)",
+        "zh": "Word 文档（插件）"
+      },
+      "extensions": [
+        ".docx"
+      ],
+      "mimeTypes": [
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      ],
+      "binary": true,
+      "priority": 100,
+      "entry": "viewers/docx.html",
+      "permissions": [
+        "file.read"
+      ],
+      "minEngine": "2026.12.0"
+    },
+    {
+      "fullId": "office-viewers/xlsx",
+      "id": "xlsx",
+      "name": "xlsx",
+      "label": {
+        "en": "Spreadsheet (plugin)",
+        "zh": "电子表格（插件）"
+      },
+      "extensions": [
+        ".xlsx"
+      ],
+      "mimeTypes": [
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      ],
+      "binary": true,
+      "priority": 100,
+      "entry": "viewers/xlsx.html",
+      "permissions": [
+        "file.read"
+      ],
+      "minEngine": "2026.12.0"
+    }
+  ]
+}

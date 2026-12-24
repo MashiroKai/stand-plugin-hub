@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "visual-report",
+  "sequence": 1,
+  "versions": [
+    {
+      "version": "2.0.3",
+      "publishedAt": "2026-12-19T19:54:33+08:00",
+      "notesUrl": null,
+      "channel": "stable",
+      "yanked": false,
+      "requires": {
+        "manifestSchema": "1.0.0",
+        "minEngine": null
+      },
+      "artifacts": [
+        {
+          "format": "zip",
+          "sizeBytes": 373372,
+          "sha256": "f0ef5408f622045b9b76490fb65ce791c54167e411964a0c52a94899ddcbe357",
+          "digest": "4776ae8347664c5de0b3678b280b62a8c53fd2de63a7161be78cd339e2f7ebc0",
+          "url": "https://nebflow-releases.oss-cn-hangzhou.aliyuncs.com/plugins/visual-report/2.0.3/visual-report-2.0.3.zip"
+        }
+      ]
+    }
+  ]
+}

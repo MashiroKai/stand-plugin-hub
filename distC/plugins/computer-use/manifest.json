@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "computer-use",
+  "sequence": 1,
+  "versions": [
+    {
+      "version": "0.5.1",
+      "publishedAt": "2026-12-19T19:54:33+08:00",
+      "notesUrl": null,
+      "channel": "stable",
+      "yanked": false,
+      "requires": {
+        "manifestSchema": "1.0.0",
+        "minEngine": null
+      },
+      "artifacts": [
+        {
+          "format": "zip",
+          "sizeBytes": 35180,
+          "sha256": "0870ae824948cc1becaf67c39652c9c8cf2cda748a010cf93b53df25affe1881",
+          "digest": "526246519be809cc11dda179b18266671a368fb503001ae5cc24441d0320815c",
+          "url": "https://nebflow-releases.oss-cn-hangzhou.aliyuncs.com/plugins/computer-use/0.5.1/computer-use-0.5.1.zip"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "browser-use",
+  "sequence": 1,
+  "versions": [
+    {
+      "version": "2.0.1",
+      "publishedAt": "2026-12-19T19:54:33+08:00",
+      "notesUrl": null,
+      "channel": "stable",
+      "yanked": false,
+      "requires": {
+        "manifestSchema": "1.0.0",
+        "minEngine": null
+      },
+      "artifacts": [
+        {
+          "format": "zip",
+          "sizeBytes": 79300,
+          "sha256": "7f723f91d651ca83ae8842a086e1fd295288b66f852346f243ff0dccab8c573c",
+          "digest": "bc977d8c00b746aa0ebc3042471ab836e43ca6c8a7b70663c963e694ccd7b592",
+          "url": "https://nebflow-releases.oss-cn-hangzhou.aliyuncs.com/plugins/browser-use/2.0.1/browser-use-2.0.1.zip"
+        }
+      ]
+    }
+  ]
+}

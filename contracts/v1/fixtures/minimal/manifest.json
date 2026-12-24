@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "minimal-viewer",
+  "sequence": 1,
+  "versions": [
+    {
+      "version": "1.0.0",
+      "publishedAt": "2026-12-19T18:00:00+08:00",
+      "notesUrl": null,
+      "channel": "stable",
+      "yanked": false,
+      "requires": {
+        "manifestSchema": "1.1.0",
+        "minEngine": "2026.12.0"
+      },
+      "artifacts": [
+        {
+          "format": "zip",
+          "sizeBytes": 1083,
+          "sha256": "2b127fcca6501f59ac95bb067c5201adeab88111f7731e133870483f63de7d56",
+          "digest": "6c8b9174863e25a46d286ffe2ec262d8eebeee4d8f6df5219bb41eb287cf2ec0",
+          "url": "https://nebflow-releases.oss-cn-hangzhou.aliyuncs.com/plugins/minimal-viewer/1.0.0/minimal-viewer-1.0.0.zip"
+        }
+      ]
+    }
+  ]
+}

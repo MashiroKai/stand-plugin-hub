@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "visual-report",
+  "title": "visual-report",
+  "summary": "可视化报告工具：出图、架构图、流程图、数据可视化、可视化报告、验收/调研/复盘报告时使用。",
+  "description": "可视化报告工具：出图、架构图、流程图、数据可视化、可视化报告、验收/调研/复盘报告时使用。用专业工具（graphviz / matplotlib / schemdraw / wavedrom / rdkit 等）真实渲染成 SVG 落盘，交付文本给绝对路径；结构图与流程图走 graphviz，mermaid 只给主会话聊天、不进交付文档。含人读交付体例、图预算与项目文档库(vault)校验器（2.0.3 在 2.0.2「图件四要素硬规范：图意 + 逐曲线/图例条件解码 + 整体趋势 + 拐点/峰谷原因」基础上新增「一句话人话翻译 + 对比速记表」硬要求，凡多子图/多指标/多方案对比图下必须附带大白话速记对比表；保留 2.0.1 缩写首次出现必注完整英文全拼要求）。不适用于界面视觉风格设计与展示本身（展示归 Nebula）。组件面：22 个 skills，无 mcp.json、无工具扩展，词条走 tools/stand-terms CLI。",
+  "icon": null,
+  "kind": [
+    "agent"
+  ],
+  "categories": [
+    "agent",
+    "visualization",
+    "document"
+  ],
+  "tags": [
+    "academic-research",
+    "architecture",
+    "art",
+    "astronomy",
+    "biology",
+    "chemistry",
+    "core",
+    "eda",
+    "education",
+    "engineering",
+    "finance",
+    "geo-map",
+    "mathematics",
+    "motion-toolkit",
+    "music",
+    "network",
+    "office",
+    "tech-architecture",
+    "timing",
+    "visual-report",
+    "wiki-docs",
+    "writing-standard"
+  ],
+  "screenshots": [],
+  "changelog": null,
+  "links": {
+    "repo": "https://github.com/MashiroKai/stand/tree/TBD-PIN-AFTER-STAND-PUSH/src/main/resources/seed/plugins/visual-report",
+    "homepage": null,
+    "issues": "https://github.com/MashiroKai/stand/issues",
+    "note": "待 stand 推送后重钉：TBD-PIN-AFTER-STAND-PUSH 为占位符，推送后替换为远端可达 commit SHA"
+  },
+  "license": "MIT",
+  "permissionsSummary": [],
+  "extensions": [],
+  "thirdParty": [],
+  "minEngine": null,
+  "sizeBytes": 925955,
+  "publisher": {
+    "id": "stand",
+    "displayName": "Stand",
+    "class": "official",
+    "verified": true
+  },
+  "updatedAt": "2026-12-19T19:54:33+08:00",
+  "status": "published"
+}

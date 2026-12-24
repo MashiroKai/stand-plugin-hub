@@ -1,0 +1,323 @@
+{
+  "schema": 1,
+  "sequence": 1,
+  "updatedAt": "2026-12-19T19:54:33+08:00",
+  "plugins": [
+    {
+      "id": "browser-use",
+      "latest": "2.0.1",
+      "sequence": 1,
+      "kind": [
+        "agent"
+      ],
+      "categories": [
+        "agent",
+        "browser",
+        "research"
+      ],
+      "tags": [
+        "browser-session",
+        "control-browser",
+        "paper-download",
+        "web-gui-tester"
+      ],
+      "icon": null,
+      "summary": "网页交互、持久登录会话与论文下载包——节点获得用真实有头浏览器（本机 Chrome+持久用户配置文件）登录网站、人工配合过验证码、识别反爬拦截、拟人化操作、按 DOI/URL 列表逐篇下载论文并校验 PDF、点击填表截图取证与 GUI 黑盒验收的能力。",
+      "publisher": {
+        "id": "stand",
+        "displayName": "Stand",
+        "class": "official",
+        "verified": true
+      }
+    },
+    {
+      "id": "computer-use",
+      "latest": "0.5.1",
+      "sequence": 1,
+      "kind": [
+        "agent"
+      ],
+      "categories": [
+        "agent",
+        "desktop",
+        "automation"
+      ],
+      "tags": [
+        "computer-use"
+      ],
+      "icon": null,
+      "summary": "桌面观测与操控包——节点获得在本机（macOS／Windows）观测桌面（应用/窗口/屏幕截图/剪贴板）与操控桌面应用（打开激活、按键、点击）的可用路径、权限引导与无害化纪律。",
+      "publisher": {
+        "id": "stand",
+        "displayName": "Stand",
+        "class": "official",
+        "verified": true
+      }
+    },
+    {
+      "id": "design-cards",
+      "latest": "1.0.1",
+      "sequence": 1,
+      "kind": [
+        "agent"
+      ],
+      "categories": [
+        "agent",
+        "design"
+      ],
+      "tags": [
+        "card-design",
+        "guizang-social-card-skill"
+      ],
+      "icon": null,
+      "summary": "卡片与社交图设计制作包——节点获得 HTML 卡片视觉规范执行（颜色/字体/圆角/SVG 嵌入/暗色模式）与社交媒体图集生成能力。",
+      "publisher": {
+        "id": "stand",
+        "displayName": "Stand",
+        "class": "official",
+        "verified": true
+      }
+    },
+    {
+      "id": "design-spec",
+      "latest": "1.0.2",
+      "sequence": 1,
+      "kind": [
+        "agent"
+      ],
+      "categories": [
+        "agent",
+        "design"
+      ],
+      "tags": [
+        "design-spec"
+      ],
+      "icon": null,
+      "summary": "设计规格书方法包——节点获得按 §0-9 模板撰写 UI/UX 设计规格书、四道防线自查与视觉评审（只设计不实现）的纪律。",
+      "publisher": {
+        "id": "stand",
+        "displayName": "Stand",
+        "class": "official",
+        "verified": true
+      }
+    },
+    {
+      "id": "document-production",
+      "latest": "1.0.0",
+      "sequence": 1,
+      "kind": [
+        "agent"
+      ],
+      "categories": [
+        "agent",
+        "document"
+      ],
+      "tags": [
+        "docx",
+        "pdf",
+        "pptx",
+        "visual-acceptance",
+        "xlsx"
+      ],
+      "icon": null,
+      "summary": "文档制作包——节点获得 Word/PDF/PPT/Excel 四类交付件的制作、编辑与成稿页级验收能力。",
+      "publisher": {
+        "id": "stand",
+        "displayName": "Stand",
+        "class": "official",
+        "verified": true
+      }
+    },
+    {
+      "id": "engineering-methods",
+      "latest": "1.0.1",
+      "sequence": 1,
+      "kind": [
+        "agent"
+      ],
+      "categories": [
+        "agent",
+        "methodology"
+      ],
+      "tags": [
+        "grill",
+        "parallel-research"
+      ],
+      "icon": null,
+      "summary": "工程方法论包——节点获得需求拆解、技术调研与 trade-off 对比的双文档交付纪律，以及正交拆题、来源强制、逐轨核验的并行调研纪律。",
+      "publisher": {
+        "id": "stand",
+        "displayName": "Stand",
+        "class": "official",
+        "verified": true
+      }
+    },
+    {
+      "id": "explorer-toolkit",
+      "latest": "1.0.1",
+      "sequence": 1,
+      "kind": [
+        "agent"
+      ],
+      "categories": [
+        "agent",
+        "methodology",
+        "engineering"
+      ],
+      "tags": [
+        "exploration-method",
+        "solution-planning"
+      ],
+      "icon": null,
+      "summary": "代码库探索与方案规划方法包——节点获得先入口后发散的探索路径、路径+行号举证纪律，以及方案五件套与分档验收条件设计能力。",
+      "publisher": {
+        "id": "stand",
+        "displayName": "Stand",
+        "class": "official",
+        "verified": true
+      }
+    },
+    {
+      "id": "office-viewers",
+      "latest": "0.1.0",
+      "sequence": 1,
+      "kind": [
+        "canvas"
+      ],
+      "categories": [
+        "canvas",
+        "document"
+      ],
+      "tags": [
+        "docx",
+        "pptx",
+        "xlsx"
+      ],
+      "icon": null,
+      "summary": "Example Canvas viewer plugin: renders Office documents (.pptx/.docx/.xlsx) from the current file in sandboxed plugin viewers (no network, read-only).",
+      "publisher": {
+        "id": "stand",
+        "displayName": "Stand",
+        "class": "official",
+        "verified": true
+      }
+    },
+    {
+      "id": "vcd-viewer",
+      "latest": "0.1.0",
+      "sequence": 1,
+      "kind": [
+        "canvas"
+      ],
+      "categories": [
+        "canvas",
+        "visualization"
+      ],
+      "tags": [
+        "vcd"
+      ],
+      "icon": null,
+      "summary": "Example Canvas viewer plugin: renders Value Change Dump (.vcd) digital waveforms from the current file in a sandboxed plugin viewer (no network, read-only).",
+      "publisher": {
+        "id": "stand",
+        "displayName": "Stand",
+        "class": "official",
+        "verified": true
+      }
+    },
+    {
+      "id": "visual-report",
+      "latest": "2.0.3",
+      "sequence": 1,
+      "kind": [
+        "agent"
+      ],
+      "categories": [
+        "agent",
+        "visualization",
+        "document"
+      ],
+      "tags": [
+        "academic-research",
+        "architecture",
+        "art",
+        "astronomy",
+        "biology",
+        "chemistry",
+        "core",
+        "eda",
+        "education",
+        "engineering",
+        "finance",
+        "geo-map",
+        "mathematics",
+        "motion-toolkit",
+        "music",
+        "network",
+        "office",
+        "tech-architecture",
+        "timing",
+        "visual-report",
+        "wiki-docs",
+        "writing-standard"
+      ],
+      "icon": null,
+      "summary": "可视化报告工具：出图、架构图、流程图、数据可视化、可视化报告、验收/调研/复盘报告时使用。",
+      "publisher": {
+        "id": "stand",
+        "displayName": "Stand",
+        "class": "official",
+        "verified": true
+      }
+    },
+    {
+      "id": "web-search-toolkit",
+      "latest": "1.0.0",
+      "sequence": 1,
+      "kind": [
+        "agent"
+      ],
+      "categories": [
+        "agent",
+        "search"
+      ],
+      "tags": [
+        "web-search"
+      ],
+      "icon": null,
+      "summary": "网络搜索工具包——节点获得 WebSearch / WebFetch 两件联网工具（实时检索与网页正文抓取），用于查最新资料、核对外部事实、取指定 URL 正文。",
+      "publisher": {
+        "id": "stand",
+        "displayName": "Stand",
+        "class": "official",
+        "verified": true
+      }
+    },
+    {
+      "id": "website",
+      "latest": "1.0.3",
+      "sequence": 1,
+      "kind": [
+        "agent"
+      ],
+      "categories": [
+        "agent",
+        "website"
+      ],
+      "tags": [
+        "deploy-website",
+        "website-design",
+        "website-frontend"
+      ],
+      "icon": null,
+      "summary": "Stand 官网（mystand.space）开发包——节点获得 Next.js/Tailwind 前端实现、设计 tokens 复用与三端响应式排版、Vercel 部署发布能力。",
+      "publisher": {
+        "id": "stand",
+        "displayName": "Stand",
+        "class": "official",
+        "verified": true
+      }
+    }
+  ],
+  "minCompatibleEngine": "2026.12.0"
+}

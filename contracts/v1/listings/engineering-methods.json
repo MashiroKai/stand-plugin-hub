@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "engineering-methods",
+  "title": "engineering-methods",
+  "summary": "工程方法论包——节点获得需求拆解、技术调研与 trade-off 对比的双文档交付纪律，以及正交拆题、来源强制、逐轨核验的并行调研纪律。",
+  "description": "工程方法论包——节点获得需求拆解、技术调研与 trade-off 对比的双文档交付纪律，以及正交拆题、来源强制、逐轨核验的并行调研纪律。适用于需求拆解、技术调研、方案对比、trade-off 选型、架构设计、并行调研等任务。内含 skills：grill（需求拆解/技术调研/trade-off 对比/双文档交付）、parallel-research（正交拆题/来源强制/逐轨核验/双轨综合）。不适用于已定方案的执行验证与交付把关（另配 qa 插件）。组件面：无 mcp.json、无工具扩展。",
+  "icon": null,
+  "kind": [
+    "agent"
+  ],
+  "categories": [
+    "agent",
+    "methodology"
+  ],
+  "tags": [
+    "grill",
+    "parallel-research"
+  ],
+  "screenshots": [],
+  "changelog": null,
+  "links": {
+    "repo": "https://github.com/MashiroKai/stand/tree/TBD-PIN-AFTER-STAND-PUSH/src/main/resources/seed/plugins/engineering-methods",
+    "homepage": null,
+    "issues": "https://github.com/MashiroKai/stand/issues",
+    "note": "待 stand 推送后重钉：TBD-PIN-AFTER-STAND-PUSH 为占位符，推送后替换为远端可达 commit SHA"
+  },
+  "license": "MIT",
+  "permissionsSummary": [],
+  "extensions": [],
+  "thirdParty": [],
+  "minEngine": null,
+  "sizeBytes": 18135,
+  "publisher": {
+    "id": "stand",
+    "displayName": "Stand",
+    "class": "official",
+    "verified": true
+  },
+  "updatedAt": "2026-12-19T19:54:33+08:00",
+  "status": "published"
+}

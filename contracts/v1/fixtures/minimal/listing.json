@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "minimal-viewer",
+  "title": "minimal-viewer",
+  "summary": "Minimal golden fixture package with an inline contributes.viewers declaration.",
+  "description": "Minimal golden fixture package with an inline contributes.viewers declaration.",
+  "icon": null,
+  "kind": [
+    "canvas"
+  ],
+  "categories": [
+    "canvas"
+  ],
+  "tags": [
+    "demo"
+  ],
+  "screenshots": [],
+  "changelog": null,
+  "links": {
+    "repo": "https://github.com/MashiroKai/stand/tree/TBD-PIN-AFTER-STAND-PUSH/contracts/plugin-hub/v1/fixtures/minimal/package",
+    "homepage": null,
+    "issues": "https://github.com/MashiroKai/stand/issues",
+    "note": "待 stand 推送后重钉：TBD-PIN-AFTER-STAND-PUSH 为占位符，推送后替换为远端可达 commit SHA"
+  },
+  "license": "MIT",
+  "permissionsSummary": [
+    "file.read"
+  ],
+  "extensions": [
+    ".demo"
+  ],
+  "thirdParty": [],
+  "minEngine": "2026.12.0",
+  "sizeBytes": 1154,
+  "publisher": {
+    "id": "stand",
+    "displayName": "Stand",
+    "class": "official",
+    "verified": true
+  },
+  "updatedAt": "2026-12-19T18:00:00+08:00",
+  "status": "published"
+}

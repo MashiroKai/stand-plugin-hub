@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "web-search-toolkit",
+  "version": "1.0.0",
+  "source": {
+    "repo": "MashiroKai/stand",
+    "subdir": "src/main/resources/seed/plugins/web-search-toolkit",
+    "ref": "a9d99a33e01cd0abf09456ca03fc5ae622fc6f32"
+  },
+  "channel": "stable",
+  "yanked": false,
+  "requires": {
+    "manifestSchema": "1.0.0",
+    "minEngine": null
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "design-cards",
+  "sequence": 1,
+  "versions": [
+    {
+      "version": "1.0.1",
+      "publishedAt": "2026-12-19T19:54:33+08:00",
+      "notesUrl": null,
+      "channel": "stable",
+      "yanked": false,
+      "requires": {
+        "manifestSchema": "1.0.0",
+        "minEngine": null
+      },
+      "artifacts": [
+        {
+          "format": "zip",
+          "sizeBytes": 1990077,
+          "sha256": "7dda056f75e9d21c8b0c204f05efc9c20e825ced07282b6baddb0b80a718768f",
+          "digest": "38f9d12634eb3ddd1874ba0d11bcde3e568cb952678d8f63f4d87731d78cf4ce",
+          "url": "https://nebflow-releases.oss-cn-hangzhou.aliyuncs.com/plugins/design-cards/1.0.1/design-cards-1.0.1.zip"
+        }
+      ]
+    }
+  ]
+}

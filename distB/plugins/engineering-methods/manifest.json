@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "engineering-methods",
+  "sequence": 1,
+  "versions": [
+    {
+      "version": "1.0.1",
+      "publishedAt": "2026-12-19T19:54:33+08:00",
+      "notesUrl": null,
+      "channel": "stable",
+      "yanked": false,
+      "requires": {
+        "manifestSchema": "1.0.0",
+        "minEngine": null
+      },
+      "artifacts": [
+        {
+          "format": "zip",
+          "sizeBytes": 10467,
+          "sha256": "8ed4b41d65aec4bf3167172b9740a1618e52433ea05fcce46c89f79ce42ed77c",
+          "digest": "0429647419875bb50691a33e091b8cbe7ad86664a1efb14475a58e6287780f25",
+          "url": "https://nebflow-releases.oss-cn-hangzhou.aliyuncs.com/plugins/engineering-methods/1.0.1/engineering-methods-1.0.1.zip"
+        }
+      ]
+    }
+  ]
+}

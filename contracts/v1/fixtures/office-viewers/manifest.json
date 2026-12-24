@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "office-viewers",
+  "sequence": 1,
+  "versions": [
+    {
+      "version": "0.1.0",
+      "publishedAt": "2026-12-19T19:54:33+08:00",
+      "notesUrl": null,
+      "channel": "stable",
+      "yanked": false,
+      "requires": {
+        "manifestSchema": "1.0.0",
+        "minEngine": "2026.12.0"
+      },
+      "artifacts": [
+        {
+          "format": "zip",
+          "sizeBytes": 475940,
+          "sha256": "51443ae5914cbb37b69e0e35b00197011f41bc385a0b2b12fdf16dcdd96a5e56",
+          "digest": "3c9111fb6e9748ac122b2f93bc37f3fc3ebc0f0106a70d23a2a0aebe6cee05c0",
+          "url": "https://nebflow-releases.oss-cn-hangzhou.aliyuncs.com/plugins/office-viewers/0.1.0/office-viewers-0.1.0.zip"
+        }
+      ]
+    }
+  ]
+}

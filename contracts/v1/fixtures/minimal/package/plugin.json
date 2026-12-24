@@ -1,0 +1,41 @@
+{
+  "$schema": "https://mystand.space/schemas/plugin/1.1.0/plugin.schema.json",
+  "name": "minimal-viewer",
+  "version": "1.0.0",
+  "kind": [
+    "canvas"
+  ],
+  "engines": {
+    "stand": ">=2026.12.0"
+  },
+  "description": "Minimal golden fixture package with an inline contributes.viewers declaration.",
+  "author": {
+    "name": "Stand"
+  },
+  "license": "MIT",
+  "contributes": {
+    "viewers": [
+      {
+        "id": "demo",
+        "name": "demo",
+        "label": {
+          "en": "Demo Viewer",
+          "zh": "演示查看器"
+        },
+        "extensions": [
+          ".demo"
+        ],
+        "mimeTypes": [
+          "text/x-demo"
+        ],
+        "binary": false,
+        "priority": 50,
+        "entry": "viewers/demo.html",
+        "permissions": [
+          "file.read"
+        ],
+        "minEngine": "2026.12.0"
+      }
+    ]
+  }
+}

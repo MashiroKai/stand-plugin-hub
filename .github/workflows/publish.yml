@@ -1,0 +1,65 @@
+name: publish
+
+# T1 (#5280): validate catalog -> build pinned packages (zip + sha256 + digest)
+# -> upload zips to the OSS releases bucket -> commit static JSON to the
+# website repo public/plugins/**. Contract: contracts/v1/README.md (T0 #5278).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hub-publish
+  cancel-in-progress: false
+
+jobs:
+  validate-build-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout catalog
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate catalog
+        run: python scripts/hub.py validate
+
+      - name: Build catalog
+        env:
+          OSS_ENDPOINT: ${{ secrets.OSS_ENDPOINT }}
+          OSS_BUCKET: ${{ secrets.OSS_BUCKET }}
+        run: python scripts/hub.py build --out dist
+
+      - name: Upload build table artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-table
+          path: dist/build-table.json
+          if-no-files-found: error
+
+      - name: Upload zips to OSS
+        env:
+          OSS_ENDPOINT: ${{ secrets.OSS_ENDPOINT }}
+          OSS_BUCKET: ${{ secrets.OSS_BUCKET }}
+          OSS_ACCESS_KEY_ID: ${{ secrets.OSS_ACCESS_KEY_ID }}
+          OSS_ACCESS_KEY_SECRET: ${{ secrets.OSS_ACCESS_KEY_SECRET }}
+        run: python scripts/hub.py upload --dist dist
+
+      - name: Publish static JSON to website
+        env:
+          WEBSITE_BOT_TOKEN: ${{ secrets.WEBSITE_BOT_TOKEN }}
+          CATALOG_SHA: ${{ github.sha }}
+        run: |
+          python scripts/hub.py publish-website \
+            --dist dist \
+            --website-repo MashiroKai/nebflow-website \
+            --branch main \
+            --path-whitelist public/plugins \
+            --catalog-sha "$CATALOG_SHA"
