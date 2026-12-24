@@ -48,6 +48,7 @@ VERSION_RE = re.compile(r"^[0-9A-Za-z][0-9A-Za-z.+-]*$")
 GIT_NEUTRAL_EOL = ["-c", "core.autocrlf=false", "-c", "core.eol=lf"]
 
 OBS_BASE_DEFAULT = "https://nebflow-releases.oss-cn-hangzhou.aliyuncs.com"
+OSS_HOST_DEFAULT = ("nebflow-releases", "oss-cn-hangzhou.aliyuncs.com")
 MANIFEST_SCHEMAS = {"1.0.0", "1.1.0"}
 VIEWER_PERMS = {"file.read", "export", "openExternal", "network", "largeFile"}
 VIEWER_ENTRY_MAX_BYTES = 2 * 1024 * 1024
@@ -336,12 +337,6 @@ def cmd_validate(_args) -> None:
 
 # ── build ──
 
-def obs_base() -> str:
-    bucket = os.environ.get("OSS_BUCKET") or "nebflow-releases"
-    endpoint = os.environ.get("OSS_ENDPOINT") or "oss-cn-hangzhou.aliyuncs.com"
-    return f"https://{bucket}.{endpoint}"
-
-
 def cmd_build(args) -> None:
     out = Path(args.out)
     if out.exists():
@@ -401,7 +396,10 @@ def cmd_build(args) -> None:
         if latest_rel["requires"]["manifestSchema"] != schema_str:
             fail(f"{pid}: release requires.manifestSchema {latest_rel['requires']['manifestSchema']!r} "
                  f"!= pinned plugin.json $schema ({schema_str})")
-        url = f"{obs_base()}/plugins/{pid}/{latest_rel['version']}/{pid}-{latest_rel['version']}.zip"
+        # Public read URL is a CONTRACT surface (frozen fixtures / PluginSourceCheck.ossBase) —
+        # never derived from upload credentials (release RUNBOOK §7: don't use the
+        # credential entry's bucket/endpoint fields).
+        url = f"{args.obs_base}/plugins/{pid}/{latest_rel['version']}/{pid}-{latest_rel['version']}.zip"
         versions = []
         for rel in rels:
             versions.append({
@@ -493,12 +491,14 @@ def oss_put(endpoint: str, bucket: str, key: str, data: bytes, ak: str, sk: str)
 
 def cmd_upload(args) -> None:
     zips_dir = Path(args.dist) / "zips"
-    endpoint = os.environ.get("OSS_ENDPOINT")
-    bucket = os.environ.get("OSS_BUCKET")
     ak = os.environ.get("OSS_ACCESS_KEY_ID")
     sk = os.environ.get("OSS_ACCESS_KEY_SECRET")
-    if not all([endpoint, bucket, ak, sk]):
-        fail("missing OSS credentials — set OSS_ENDPOINT/OSS_BUCKET/OSS_ACCESS_KEY_ID/OSS_ACCESS_KEY_SECRET")
+    if not all([ak, sk]):
+        fail("missing OSS credentials — set OSS_ACCESS_KEY_ID/OSS_ACCESS_KEY_SECRET")
+    # Release RUNBOOK §7 ruling: bucket/endpoint are fixed infrastructure facts
+    # (brand.conf cosBucket + oss-cn-hangzhou), NOT the credential entry's own
+    # bucket/endpoint fields — never read them from secrets.
+    bucket, endpoint = args.oss_bucket, args.oss_endpoint
     zips = sorted(zips_dir.glob("*.zip"))
     if not zips:
         fail(f"no zips under {zips_dir} — run build first")
@@ -606,6 +606,8 @@ def main() -> None:
     p.set_defaults(fn=cmd_validate)
     p = sub.add_parser("build")
     p.add_argument("--out", default="dist")
+    p.add_argument("--obs-base", default=OBS_BASE_DEFAULT,
+                   help="public read base for artifact URLs (contract surface; do not derive from upload secrets)")
     p.add_argument("--local-source-root", default=None,
                    help="dev path: reuse a local git checkout that already contains the pinned refs")
     p.add_argument("--sequence", type=int, default=1,
@@ -614,6 +616,8 @@ def main() -> None:
     p = sub.add_parser("upload")
     p.add_argument("--dist", default="dist")
     p.add_argument("--oss-plugins-prefix", default="plugins/")
+    p.add_argument("--oss-bucket", default=OSS_HOST_DEFAULT[0])
+    p.add_argument("--oss-endpoint", default=OSS_HOST_DEFAULT[1])
     p.set_defaults(fn=cmd_upload)
     p = sub.add_parser("publish-website")
     p.add_argument("--dist", default="dist")

@@ -47,8 +47,13 @@ scripts/hub.py                        # validate / build / upload / publish-webs
 
 ## Secrets（名称见 prerequisites；本仓只引用名称）
 
-`OSS_ENDPOINT` / `OSS_BUCKET` / `OSS_ACCESS_KEY_ID` / `OSS_ACCESS_KEY_SECRET` /
+CI 实际引用：`OSS_ACCESS_KEY_ID` / `OSS_ACCESS_KEY_SECRET`（发布桶写入密钥）与
 `WEBSITE_BOT_TOKEN`（仅 `MashiroKai/nebflow-website`、Contents 读写）。
+按 release RUNBOOK §7 裁定：桶名固定 `nebflow-releases`（brand.conf `cosBucket`
+单一真源）、端点固定 `oss-cn-hangzhou.aliyuncs.com`、公开读 URL 为契约面
+（`contracts/v1` fixtures 与读端 `PluginSourceCheck.ossBase` 同口径）——
+**不使用凭据条目自带的桶/端点字段**（`OSS_ENDPOINT`/`OSS_BUCKET` secrets 已设
+但 CI 不读，保留仅为对账）。
 
 ## 版本更新流程
 
